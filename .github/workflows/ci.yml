@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck hooks
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y shellcheck
+          find hooks -name '*.sh' -print0 | xargs -0 shellcheck -s bash
+
+  yamllint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install yamllint pyyaml
+      - name: validate YAML
+        run: |
+          find . -name '*.yml' -o -name '*.yaml' | xargs -I{} python -c "import yaml,sys; yaml.safe_load(open('{}'))"
+
+  audit-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: smoke-test verify-audit on synthetic chain
+        run: |
+          mkdir -p .frame
+          prev=GENESIS
+          for i in 1 2; do
+            body="ts=2026-01-0${i}T00:00:00Z|tool=Edit|file=x|prev=${prev}"
+            h=$(printf '%s' "$body" | shasum -a 256 | awk '{print $1}')
+            echo "${body}|sha256=${h}" >> .frame/audit.log
+            prev=$h
+          done
+          bash hooks/verify-audit.sh
+
+  plugin-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: validate plugin.json
+        run: |
+          python -c "import json; json.load(open('.claude-plugin/plugin.json'))"
+          python -c "import json; json.load(open('.claude-plugin/marketplace.json'))"
+          python -c "import json; json.load(open('hooks/hooks.json'))"

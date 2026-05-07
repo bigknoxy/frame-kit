@@ -1,0 +1,8 @@
+# Default owner — required reviewer on every PR
+*       @bigknoxy
+
+# Audit chain & hooks: extra scrutiny
+/hooks/                 @bigknoxy
+/commands/audit-verify.md @bigknoxy
+/skills/                @bigknoxy
+/templates/azure-pipelines/ @bigknoxy

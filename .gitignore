@@ -1,6 +1,67 @@
+# OS
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# Node / TS
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+dist/
+build/
+coverage/
+.tsbuildinfo
+*.tsbuildinfo
+
+# Python
 __pycache__/
-*.pyc
-.frame/
+*.py[cod]
+*$py.class
 .venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+*.egg-info/
+.coverage
+htmlcov/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Logs
+*.log
+logs/
+
+# FRAME runtime (audit log per repo, not committed)
+.frame/
+
+# Claude Code local
+.claude/local/
+.claude/cache/

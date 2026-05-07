@@ -70,12 +70,16 @@ Restart session. Confirm with `/help` — should show `/frame-init`, `/spec`, `/
 
 ## Install — team distribution
 
-1. Push this repo to internal git (Azure Repos / GitHub Enterprise).
-2. Teammates run:
-   ```
-   /plugin marketplace add <internal-git-url>
-   /plugin install frame-kit
-   ```
+```
+/plugin marketplace add bigknoxy/frame-kit
+/plugin install frame-kit
+```
+
+Future: mirror to Azure Repos for FHLB-internal distribution.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). PR required to land on `main` (owner override during bootstrap). Conventional Commits. Diátaxis docs.
 
 ## Try it
 
