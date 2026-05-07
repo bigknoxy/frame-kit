@@ -1,0 +1,37 @@
+# FRAME-kit pre-commit. Install: pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks: [{ id: gitleaks }]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.7
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.9
+    hooks: [{ id: bandit, args: ['-ll', '--skip', 'B101'] }]
+
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v9.9.0
+    hooks: [{ id: eslint, files: \.[jt]sx?$ }]
+
+  - repo: local
+    hooks:
+      - id: frame-spec-required
+        name: FRAME → require APPROVED spec on branch
+        language: system
+        entry: bash -c 'ls specs/*.md 2>/dev/null | xargs -I{} grep -l "^_Spec status: APPROVED" {} >/dev/null || { echo "No APPROVED spec found"; exit 1; }'
+        pass_filenames: false
+        stages: [commit]

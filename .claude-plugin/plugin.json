@@ -1,0 +1,11 @@
+{
+  "name": "frame-kit",
+  "version": "0.1.0",
+  "description": "FRAME loop for agentic coding: Focus, Requirements, Automate, Multi-agent, Evaluate. Bakes in governance, IT Sec, ERM, audit controls.",
+  "author": {
+    "name": "Joshua Knox",
+    "email": "joshua.knox@fhlbtopeka.com"
+  },
+  "keywords": ["frame", "agentic", "governance", "audit", "compliance", "soc2", "sox", "ffiec"],
+  "license": "MIT"
+}

@@ -1,0 +1,15 @@
+jobs:
+  - job: PythonGuardrails
+    displayName: 'Python → ruff + pytest + bandit'
+    condition: or(eq(variables.STACK,'python'), eq(variables.STACK,'auto'))
+    pool: { vmImage: 'ubuntu-latest' }
+    steps:
+      - bash: |
+          if ! ls *.py **/*.py 2>/dev/null | head -1 >/dev/null; then
+            echo "No Python files. Skipping."; exit 0
+          fi
+          python3 -m pip install --quiet ruff pytest bandit pytest-cov
+          ruff check .
+          bandit -r . -ll --skip B101
+          pytest --cov --cov-fail-under=70
+        displayName: 'Run Python guardrails'

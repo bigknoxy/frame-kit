@@ -1,0 +1,24 @@
+# Example golden-task manifest. Copy to golden-tasks/manifest.yaml and edit.
+version: 1
+last_reviewed: 2026-05-06
+reviewer: <senior-engineer-name>
+tasks:
+  - id: T001
+    title: Fix off-by-one in billing rounding
+    type: bug-fix
+    stack: [python]
+    risk_tier: 2
+    est_minutes: 30
+  - id: T002
+    title: Add /v1/customers/{id}/preferences GET endpoint
+    type: api-extension
+    stack: [dotnet]
+    risk_tier: 2
+    est_minutes: 60
+  - id: T003
+    title: Migrate users.created_at to timestamptz
+    type: migration
+    stack: [python, sql]
+    risk_tier: 3
+    est_minutes: 120
+# ... target 25+ entries

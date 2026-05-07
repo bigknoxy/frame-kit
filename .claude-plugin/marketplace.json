@@ -1,0 +1,14 @@
+{
+  "name": "frame-kit-local",
+  "owner": {
+    "name": "Joshua Knox",
+    "email": "joshua.knox@fhlbtopeka.com"
+  },
+  "plugins": [
+    {
+      "name": "frame-kit",
+      "source": ".",
+      "description": "FRAME loop scaffold for agentic coding with baked-in governance"
+    }
+  ]
+}

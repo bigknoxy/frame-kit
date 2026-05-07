@@ -1,0 +1,99 @@
+# FRAME-kit Azure DevOps pipeline.
+# Stages: validate-spec → guardrails → build → compliance-gate → publish.
+# Drop into repo root. Adjust variables.
+
+trigger:
+  branches:
+    include: [main, release/*]
+pr:
+  branches:
+    include: [main]
+
+variables:
+  - name: STACK
+    value: 'auto'  # auto | python | node | dotnet
+  - name: RISK_TIER_DEFAULT
+    value: '2'
+
+stages:
+  - stage: ValidateSpec
+    displayName: 'FRAME → Requirements gate'
+    jobs:
+      - job: SpecCheck
+        steps:
+          - bash: |
+              set -e
+              if ! ls specs/*.md >/dev/null 2>&1; then
+                echo "##vso[task.logissue type=error]No specs/ directory or no spec files found."
+                exit 1
+              fi
+              if ! grep -lE '^_Spec status: APPROVED' specs/*.md >/dev/null; then
+                echo "##vso[task.logissue type=error]No APPROVED spec on this branch."
+                exit 1
+              fi
+              # All specs must declare a risk tier.
+              for f in specs/*.md; do
+                if ! grep -qE '\[x\] Tier [123]' "$f"; then
+                  echo "##vso[task.logissue type=error]Spec $f missing risk tier."
+                  exit 1
+                fi
+                # Acceptance tests count
+                tests=$(awk '/## 5. Acceptance Tests/,/## 6\./' "$f" | grep -cE '^[0-9]+\.' || true)
+                if [ "$tests" -lt 3 ]; then
+                  echo "##vso[task.logissue type=error]Spec $f has fewer than 3 acceptance tests ($tests)."
+                  exit 1
+                fi
+              done
+              echo "Spec gate passed."
+            displayName: 'Validate spec(s)'
+
+  - stage: Guardrails
+    dependsOn: ValidateSpec
+    jobs:
+      - template: ci-snippets/secrets-scan.yml
+      - template: ci-snippets/sast.yml
+      - template: ci-snippets/deps-audit.yml
+      - template: ci-snippets/lint-test-python.yml
+      - template: ci-snippets/lint-test-node.yml
+      - template: ci-snippets/lint-test-dotnet.yml
+
+  - stage: ComplianceGate
+    dependsOn: Guardrails
+    jobs:
+      - job: ComplianceArtifacts
+        steps:
+          - bash: |
+              set -e
+              # Require an execution record per milestone in plan files
+              for plan in specs/*.plan.md; do
+                [ -f "$plan" ] || continue
+                if ! grep -q 'Execution Record' "$plan"; then
+                  echo "##vso[task.logissue type=warning]No execution record in $plan"
+                fi
+              done
+              # Tier 3 → compliance review file required
+              for spec in specs/*.md; do
+                if grep -q '\[x\] Tier 3' "$spec"; then
+                  base=$(basename "$spec" .md)
+                  if ! [ -f "specs/${base}.compliance.md" ]; then
+                    echo "##vso[task.logissue type=error]Tier 3 spec $spec missing compliance.md"
+                    exit 1
+                  fi
+                  if grep -q 'FAIL' "specs/${base}.compliance.md"; then
+                    echo "##vso[task.logissue type=error]Compliance review has FAIL findings."
+                    exit 1
+                  fi
+                fi
+              done
+            displayName: 'Compliance evidence gate'
+          - publish: specs/
+            artifact: frame-evidence
+            displayName: 'Publish FRAME audit evidence'
+
+  - stage: Publish
+    dependsOn: ComplianceGate
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'IndividualCI'))
+    jobs:
+      - job: Publish
+        steps:
+          - bash: echo "Ready to deploy. Hook your existing release pipeline here."

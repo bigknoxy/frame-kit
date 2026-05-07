@@ -1,0 +1,14 @@
+jobs:
+  - job: SAST
+    displayName: 'IT Sec → Semgrep SAST'
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+      - bash: |
+          python3 -m pip install --quiet semgrep
+          semgrep --config=p/owasp-top-ten --config=p/cwe-top-25 --config=p/secrets \
+            --error --sarif --output=$(Build.ArtifactStagingDirectory)/semgrep.sarif .
+        displayName: 'Run semgrep'
+      - publish: $(Build.ArtifactStagingDirectory)/semgrep.sarif
+        artifact: semgrep-report
+        condition: always()

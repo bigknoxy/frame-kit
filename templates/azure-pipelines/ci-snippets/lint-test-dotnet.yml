@@ -1,0 +1,19 @@
+jobs:
+  - job: DotNetGuardrails
+    displayName: '.NET → format + xunit + security-code-scan'
+    condition: or(eq(variables.STACK,'dotnet'), eq(variables.STACK,'auto'))
+    pool: { vmImage: 'ubuntu-latest' }
+    steps:
+      - bash: |
+          if ! ls *.csproj **/*.csproj 2>/dev/null | head -1 >/dev/null; then
+            echo "No .csproj. Skipping."; exit 0
+          fi
+        displayName: 'Detect .NET project'
+      - task: UseDotNet@2
+        inputs: { packageType: 'sdk', version: '8.x' }
+      - bash: |
+          dotnet restore
+          dotnet format --verify-no-changes
+          dotnet build --configuration Release --no-restore /p:TreatWarningsAsErrors=true
+          dotnet test --no-build --collect:"XPlat Code Coverage" --logger trx
+        displayName: 'Run .NET guardrails'

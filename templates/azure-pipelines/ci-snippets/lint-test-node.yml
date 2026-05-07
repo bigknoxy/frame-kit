@@ -1,0 +1,12 @@
+jobs:
+  - job: NodeGuardrails
+    displayName: 'Node/TS → eslint + jest + npm audit'
+    condition: or(eq(variables.STACK,'node'), eq(variables.STACK,'auto'))
+    pool: { vmImage: 'ubuntu-latest' }
+    steps:
+      - bash: |
+          if [ ! -f package.json ]; then echo "No package.json. Skipping."; exit 0; fi
+          npm ci
+          npx eslint . --max-warnings=0 || exit 1
+          npx jest --coverage --coverageThreshold='{"global":{"lines":70,"branches":60,"functions":70,"statements":70}}'
+        displayName: 'Run Node guardrails'
