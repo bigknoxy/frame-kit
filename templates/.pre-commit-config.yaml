@@ -25,13 +25,15 @@ repos:
 
   - repo: https://github.com/pre-commit/mirrors-eslint
     rev: v9.9.0
-    hooks: [{ id: eslint, files: \.[jt]sx?$ }]
+    hooks:
+      - id: eslint
+        files: '\.[jt]sx?$'
 
   - repo: local
     hooks:
       - id: frame-spec-required
         name: FRAME → require APPROVED spec on branch
         language: system
-        entry: bash -c 'ls specs/*.md 2>/dev/null | xargs -I{} grep -l "^_Spec status: APPROVED" {} >/dev/null || { echo "No APPROVED spec found"; exit 1; }'
+        entry: bash -c 'grep -lE "^_Spec status: APPROVED_$" specs/*.md >/dev/null 2>&1 || { echo "No APPROVED spec found"; exit 1; }'
         pass_filenames: false
         stages: [commit]

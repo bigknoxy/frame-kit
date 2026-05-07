@@ -20,7 +20,7 @@ if printf '%s' "$content" | grep -qE '\b[0-9]{3}-[0-9]{2}-[0-9]{4}\b'; then
 fi
 
 # Credit card (loose 13-19 digit run)
-if printf '%s' "$content" | grep -qE '\b(?:[0-9]{4}[ -]?){3,4}[0-9]{1,4}\b'; then
+if printf '%s' "$content" | grep -qE '\b([0-9]{4}[ -]?){3,4}[0-9]{1,4}\b'; then
   if printf '%s' "$content" | grep -qiE 'card|pan|cc[ _-]?num'; then
     echo "[frame-kit] BLOCKED: probable credit card number near 'card'/'pan'/'cc' label." >&2
     exit 2

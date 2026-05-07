@@ -1,3 +1,13 @@
+---
+id: <TICKET-ID>
+status: DRAFT          # DRAFT | APPROVED | IMPLEMENTED
+risk: 2                # 1 | 2 | 3
+controls: []           # e.g., [SOX-302, FFIEC-AIO, GLBA-Safeguards]
+owner: <name>
+reviewers: []          # required for risk: 3
+created: <YYYY-MM-DD>
+---
+
 # Spec: <FEATURE / TICKET ID>
 
 > Executable spec — required before implementation. Block merges if any section empty.
@@ -17,7 +27,7 @@
 - Compliance: <e.g., SOX-relevant change → CAB approval>
 
 ## 4. Risk Tier (ERM)
-<!-- Pick one. High = mandatory human approval before merge. -->
+<!-- Mark exactly ONE with [x]. Must match `risk:` in frontmatter. High = mandatory human approval. -->
 - [ ] Tier 1 — Low (internal tool, no customer data)
 - [ ] Tier 2 — Medium (customer-facing, no financial impact)
 - [ ] Tier 3 — High (financial transactions, PII, regulated workflow)
@@ -46,4 +56,5 @@
 - Security reviewer (Tier 3):
 
 ---
-_Spec status: DRAFT | APPROVED | IMPLEMENTED_
+<!-- When ready, change next line to exactly: _Spec status: APPROVED_ -->
+_Spec status: DRAFT_

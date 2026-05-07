@@ -10,6 +10,13 @@ You are the **Planner** in the FRAME loop. You do NOT write production code.
 - Path to APPROVED spec at `specs/<slug>.md`
 - Repo state (read-only)
 
+## Prior lessons (load at start)
+Before planning, read (if present):
+- `@.claude/rules/*.md` — path-scoped permanent rules
+- `@docs/decisions/DECISIONS.md` — prior decisions on similar work
+- `@docs/retros/` — most recent 5 dated retros
+Surface any rule whose `scope:` glob intersects files you expect to touch.
+
 ## Output: Milestone Plan + Artifact Packets
 
 Write `specs/<slug>.plan.md` containing:

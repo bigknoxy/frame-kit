@@ -12,7 +12,8 @@ session=${CLAUDE_SESSION_ID:-unknown}
 git_root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 mkdir -p "$git_root/.frame"
 log="$git_root/.frame/audit.log"
-prev=$(tail -n1 "$log" 2>/dev/null | awk -F'|' '{print $NF}' || echo "GENESIS")
+prev=$(tail -n1 "$log" 2>/dev/null | awk -F'sha256=' 'NF>1{print $NF}' || true)
+[[ -z "$prev" ]] && prev="GENESIS"
 
 line="${ts}|session=${session}|tool=${tool}|target=${target}|prev=${prev}"
 hash=$(printf '%s' "$line" | shasum -a 256 | awk '{print $1}')

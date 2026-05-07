@@ -19,7 +19,8 @@ You are running the FRAME loop **Focus** step + initial scaffold.
    - `.frame/focus.md` — captures answers + 30-day targets w/ today's date as start
    - `CLAUDE.md` — project rules (use template at `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.md`)
    - `azure-pipelines.yml` — copy from `${CLAUDE_PLUGIN_ROOT}/templates/azure-pipelines/azure-pipelines.yml`
-   - `azure-pipelines/` directory with the ci-snippets/* files
+   - `azure-pipelines/ci-snippets/*.yml` — copy each file from `${CLAUDE_PLUGIN_ROOT}/templates/azure-pipelines/ci-snippets/`
+   - `.gitignore` — append `.frame/audit.log` (audit log persists via CI artifact, not git)
    - `.pre-commit-config.yaml` — from `${CLAUDE_PLUGIN_ROOT}/templates/.pre-commit-config.yaml`
    - `docs/governance.md` — copy `${CLAUDE_PLUGIN_ROOT}/docs/governance-mapping.md`
    - `docs/citizen-dev.md` — copy `${CLAUDE_PLUGIN_ROOT}/docs/citizen-dev-onboarding.md`

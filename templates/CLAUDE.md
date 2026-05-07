@@ -4,8 +4,9 @@ This repo follows the FRAME loop for agentic coding. Claude Code agents working 
 
 ## 1. No code without spec
 - Every implementation requires an APPROVED spec at `specs/<slug>.md`.
-- Spec template: `${CLAUDE_PLUGIN_ROOT}/templates/spec.md`.
+- Use `/spec <ticket>` to create one (frame-kit plugin command).
 - Hook `require-spec.sh` blocks Edit/Write if no APPROVED spec exists.
+- Approval line must be exactly: `_Spec status: APPROVED_`
 
 ## 2. Multi-agent handoff
 - Use `/handoff <slug>` to invoke planner → executor → compliance-reviewer.
@@ -24,13 +25,22 @@ This repo follows the FRAME loop for agentic coding. Claude Code agents working 
 ## 5. Audit evidence
 - `.frame/audit.log` is append-only and hash-chained. Do not edit.
 - Every spec ↔ plan ↔ commit must be linkable for SOX evidence.
+- Verify chain integrity via `bash <plugin>/hooks/verify-audit.sh` (or `/audit-verify`).
 
 ## 6. Citizen-dev safety net
 - Risk tier 3 work requires a named senior engineer reviewer. Citizen devs cannot self-approve Tier 3.
 - All citizen-dev specs default to Tier 2 unless explicitly downgraded with reviewer sign-off.
 
-## Slash commands
+## 7. Self-learning
+- Lessons live in `.claude/rules/<topic>.md` (path-scoped, loaded only when matching files touched).
+- After any scorecard regression, run `/retro <spec-id>` to capture lesson.
+- Promote durable lessons to root via `/promote-learning` (manual only).
+
+## Slash commands (frame-kit plugin)
 - `/spec <ticket>` — generate executable spec
 - `/handoff <slug>` — run planner→executor→compliance
+- `/retro <spec-id>` — capture lesson learned
+- `/promote-learning` — graduate MEMORY entry → permanent rule
 - `/scorecard` — weekly metrics on golden task set
-- `/frame-init` — bootstrap a new repo (use once)
+- `/audit-verify` — re-hash `.frame/audit.log` chain
+- `/frame-init` — bootstrap (already used to create this repo)

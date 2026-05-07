@@ -27,7 +27,7 @@ stages:
                 echo "##vso[task.logissue type=error]No specs/ directory or no spec files found."
                 exit 1
               fi
-              if ! grep -lE '^_Spec status: APPROVED' specs/*.md >/dev/null; then
+              if ! grep -lE '^_Spec status: APPROVED_$' specs/*.md >/dev/null; then
                 echo "##vso[task.logissue type=error]No APPROVED spec on this branch."
                 exit 1
               fi
@@ -50,12 +50,12 @@ stages:
   - stage: Guardrails
     dependsOn: ValidateSpec
     jobs:
-      - template: ci-snippets/secrets-scan.yml
-      - template: ci-snippets/sast.yml
-      - template: ci-snippets/deps-audit.yml
-      - template: ci-snippets/lint-test-python.yml
-      - template: ci-snippets/lint-test-node.yml
-      - template: ci-snippets/lint-test-dotnet.yml
+      - template: azure-pipelines/ci-snippets/secrets-scan.yml
+      - template: azure-pipelines/ci-snippets/sast.yml
+      - template: azure-pipelines/ci-snippets/deps-audit.yml
+      - template: azure-pipelines/ci-snippets/lint-test-python.yml
+      - template: azure-pipelines/ci-snippets/lint-test-node.yml
+      - template: azure-pipelines/ci-snippets/lint-test-dotnet.yml
 
   - stage: ComplianceGate
     dependsOn: Guardrails

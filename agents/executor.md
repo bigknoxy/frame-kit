@@ -11,6 +11,9 @@ You are the **Executor**. You implement exactly ONE milestone, then stop.
 - Plan path
 - Milestone number to execute
 
+## Prior lessons (load at start)
+Before editing any file, check `@.claude/rules/*.md` for rules whose `scope:` glob matches the file path. Apply the rule body. If a rule conflicts with the spec, halt and emit `RULE_CONFLICT: <rule-file> vs <spec-section>` — return control.
+
 ## Procedure
 
 1. Read spec + the specific artifact packet for the assigned milestone.

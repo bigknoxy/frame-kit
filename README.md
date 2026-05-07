@@ -14,6 +14,9 @@ Source methodology: [Neueon — Agentic Coding Works When Technique Leads](https
 | `/spec <ticket>` | Generate executable spec | Requirements |
 | `/handoff <slug>` | Run planner→executor→compliance | Multi-agent |
 | `/scorecard` | Weekly metrics on golden task set | Evaluate |
+| `/retro <id>` | Capture lesson after regression/incident | Self-learning |
+| `/promote-learning` | Graduate repeated lessons → permanent rules | Self-learning |
+| `/audit-verify` | Re-hash audit log chain (auditor evidence) | Audit |
 
 | Subagent | Role |
 |---|---|
@@ -26,6 +29,9 @@ Source methodology: [Neueon — Agentic Coding Works When Technique Leads](https
 | `require-spec.sh` | PreToolUse Edit/Write | Blocks if no APPROVED spec |
 | `pii-scan.sh` | PreToolUse Edit/Write | Blocks SSN/account/CC/key patterns |
 | `audit-log.sh` | PostToolUse | Hash-chained append-only log |
+| `spec-changelog.sh` | PostToolUse spec edit | Auto-appends to docs/CHANGELOG.md on IMPLEMENTED |
+| `scorecard-regression.sh` | PostToolUse scorecard write | Surfaces /retro suggestion on ❌ rows |
+| `verify-audit.sh` | Manual / `/audit-verify` | Re-hashes chain, detects tamper |
 
 | Template | Purpose |
 |---|---|
@@ -34,10 +40,23 @@ Source methodology: [Neueon — Agentic Coding Works When Technique Leads](https
 | `templates/.pre-commit-config.yaml` | Local guardrails |
 | `templates/CLAUDE.md` | Project rules |
 
-| Doc | Audience |
-|---|---|
-| `docs/governance-mapping.md` | IT Sec, ERM, Audit, external auditors |
-| `docs/citizen-dev-onboarding.md` | Non-engineer builders |
+## Docs (Diátaxis)
+
+```
+docs/
+├── tutorials/first-spec.md          # learn-by-doing
+├── how-to/citizen-dev-onboarding.md # task playbook
+├── reference/governance-mapping.md  # SOX/FFIEC/GLBA control map
+└── explanation/frame-loop.md        # why the loop exists
+```
+
+## Self-doc / self-learning
+
+- **Spec frontmatter** (id, status, risk, controls) drives auto-generated `docs/decisions/DECISIONS.md` (decision-log skill) and `docs/CHANGELOG.md` (spec-changelog hook).
+- **Path-scoped rules** in `.claude/rules/<topic>.md` — loaded only on matching paths to keep CLAUDE.md lean.
+- **`/retro <id>`** captures a lesson when a scorecard regresses or compliance fails. Gated on surprise + non-obvious + future-relevant.
+- **`/promote-learning`** graduates a lesson → permanent rule only after ≥3 retros share scope.
+- Subagents (planner/executor/compliance) auto-load `@.claude/rules/*.md` + recent retros.
 
 ## Install — local dogfood
 
