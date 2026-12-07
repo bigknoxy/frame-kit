@@ -13,7 +13,7 @@ git_root=$(git -C "$(dirname "$path")" rev-parse --show-toplevel 2>/dev/null || 
 [[ -z "$git_root" ]] && exit 0
 
 # Parse frontmatter via python (one-shot)
-read id status risk owner < <(/usr/bin/python3 - "$path" <<'PY'
+read -r id status risk owner < <(/usr/bin/python3 - "$path" <<'PY'
 import sys, re
 p=sys.argv[1]
 txt=open(p).read()

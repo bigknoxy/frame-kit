@@ -34,6 +34,8 @@ repos:
       - id: frame-spec-required
         name: FRAME → require APPROVED spec on branch
         language: system
-        entry: bash -c 'grep -lE "^_Spec status: APPROVED_$" specs/*.md >/dev/null 2>&1 || { echo "No APPROVED spec found"; exit 1; }'
+        entry: >-
+          bash -c 'grep -lE "^_Spec status: APPROVED_$" specs/*.md >/dev/null 2>&1
+          || { echo "No APPROVED spec found"; exit 1; }'
         pass_filenames: false
         stages: [commit]
